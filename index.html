@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="batman">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -14,9 +14,34 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #080a0f;
+        color: #f3f5f9;
+        font-family: Inter, system-ui, -apple-system, sans-serif;
+      }
+    </style>
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
+    <script>
+      setTimeout(function () {
+        var root = document.getElementById("root");
+        if (root && !root.hasChildNodes()) {
+          root.innerHTML =
+            '<div style="min-height:100vh;display:grid;place-items:center;padding:24px;text-align:center;">' +
+            '<div style="max-width:460px;padding:28px;border-radius:16px;background:#0f131c;border:1px solid rgba(255,255,255,0.12);">' +
+            '<h2 style="margin:0 0 10px;font-size:20px;">Start the React Dev Server to View</h2>' +
+            '<p style="margin:0 0 16px;color:#98a2b3;font-size:14px;line-height:1.6;">' +
+            'Opening <code>index.html</code> directly cannot compile JSX modules. Run <code>npm run dev</code> in the project folder and open:' +
+            '</p>' +
+            '<a href="http://localhost:5173/" style="display:inline-block;padding:10px 16px;border-radius:8px;background:#6366f1;color:#fff;text-decoration:none;font-weight:600;font-size:14px;">http://localhost:5173/</a>' +
+            '</div></div>';
+        }
+      }, 1000);
+    </script>
   </body>
 </html>

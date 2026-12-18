@@ -148,3 +148,40 @@ export function DownloadIcon({ size = 14 }) {
     </svg>
   );
 }
+
+export function BatIcon({ size = 15 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 7c-.5 0-.9.4-1.1 1l-.4-1.4-.9 1.6C7.6 7.8 4.8 7 2 8.2c1.5 1 2.2 2.4 2 4 1.6-.6 3.1-.3 4.2.8 1.2-1 2.4-.8 3.8 1 1.4-1.8 2.6-2 3.8-1 1.1-1.1 2.6-1.4 4.2-.8-.2-1.6.5-3 2-4-2.8-1.2-5.6-.4-7.6 0l-.9-1.6-.4 1.4C12.9 7.4 12.5 7 12 7z" />
+    </svg>
+  );
+}
+
+export function WizardIcon({ size = 15 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M13 2 4 14h7l-1 8 10-12h-7l0-8z" />
+    </svg>
+  );
+}
+
+export function SpiderIcon({ size = 15 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <circle cx="12" cy="7.5" r="1.5" />
+      <path d="M9.5 10 5 6" />
+      <path d="M9 12H4" />
+      <path d="M9.5 14 5 18" />
+      <path d="M14.5 10 19 6" />
+      <path d="M15 12h5" />
+      <path d="M14.5 14 19 18" />
+    </svg>
+  );
+}
+
+export function ThemeIcon({ themeId, size = 15 }) {
+  if (themeId === "harry-potter") return <WizardIcon size={size} />;
+  if (themeId === "spider-man") return <SpiderIcon size={size} />;
+  return <BatIcon size={size} />;
+}

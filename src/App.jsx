@@ -1,5 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { SITE_CONFIG } from "./data/demos";
+import {
+  DEFAULT_THEME_ID,
+  THEMES,
+  getNextThemeId,
+  isValidTheme
+} from "./data/themes";
 import { copyToClipboard } from "./utils/url";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -11,13 +17,28 @@ import { Footer } from "./components/Footer";
 import { DownloadIcon, GlobeIcon, SearchIcon, SoftwareIcon } from "./components/Icons";
 
 const STORAGE_KEY = "client_demo_showcase_items_v1";
+const THEME_STORAGE_KEY = "client_demo_showcase_theme_v1";
+
+function loadInitialTheme() {
+  try {
+    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+    if (saved && isValidTheme(saved)) return saved;
+  } catch {
+    // Ignore storage errors
+  }
+  return DEFAULT_THEME_ID;
+}
 
 function loadInitialDemos(fallbackDemos) {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) return fallbackDemos;
     const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed)) return parsed;
+    if (Array.isArray(parsed)) {
+      return parsed.filter(
+        (item) => item && typeof item === "object" && typeof item.id === "string"
+      );
+    }
   } catch {
     // Ignore storage errors and fall back to config file
   }
@@ -32,6 +53,7 @@ export default function App() {
   );
 
   const [demos, setDemos] = useState(() => loadInitialDemos(defaultDemos));
+  const [themeId, setThemeId] = useState(() => loadInitialTheme());
   const [hasSavedEdits, setHasSavedEdits] = useState(() => {
     try {
       return Boolean(window.localStorage.getItem(STORAGE_KEY));
@@ -75,6 +97,16 @@ export default function App() {
       // Non-fatal if storage is blocked
     }
   }, []);
+
+  // Sync active theme attribute & localStorage
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", themeId);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, themeId);
+    } catch {
+      // Ignore storage errors
+    }
+  }, [themeId]);
 
   // Sync document title & check ?demo=<id> deep-link on load
   useEffect(() => {
@@ -201,12 +233,30 @@ export default function App() {
     handleCopy(exported, "Copied full SITE_CONFIG to clipboard (paste into src/data/demos.js)");
   };
 
+  const handleSelectTheme = useCallback(
+    (nextThemeId) => {
+      if (!isValidTheme(nextThemeId)) return;
+      setThemeId(nextThemeId);
+      const found = THEMES.find((t) => t.id === nextThemeId);
+      if (found) showToast(`Switched to ${found.label} theme`);
+    },
+    [showToast]
+  );
+
+  const handleToggleTheme = useCallback(() => {
+    const nextId = getNextThemeId(themeId);
+    handleSelectTheme(nextId);
+  }, [themeId, handleSelectTheme]);
+
   return (
     <>
       <div className="ambient-bg" aria-hidden="true" />
 
       <Header
         company={company}
+        themeId={themeId}
+        onSelectTheme={handleSelectTheme}
+        onToggleTheme={handleToggleTheme}
         onSharePortal={() =>
           handleCopy(
             window.location.href.split("#")[0],
